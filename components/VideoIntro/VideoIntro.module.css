@@ -538,15 +538,4 @@
     bottom: 1.4rem;
   }
 
-  .scrollLine {
-    height: 42px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .soundPulse,
-  .scrollPulse,
-  .badgeDot {
-    animation: none;
-  }
-}
+  .sc
