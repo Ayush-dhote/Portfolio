@@ -1,6 +1,4 @@
-/* ──────────────────────────────────────────────────────────────
-   Sticky cinematic hero
-   ────────────────────────────────────────────────────────────── */
+/* Sticky cinematic hero */
 .hero {
   position: relative;
   height: 100svh;
@@ -27,13 +25,9 @@
   will-change: opacity;
 }
 
-/* ── Video layers ── */
+/* -- Video layers -- */
 
-/* Blurred ambient fill — fills the whole frame behind the portrait video.
-   PERFORMANCE TRICK: the element is laid out small (≈42% of the viewport)
-   and blown up with transform: scale(). The blur then rasterizes on a small
-   bitmap (cheap) and the GPU upscales it — so a modest blur radius reads as a
-   huge soft blur for a fraction of the cost. */
+/* Blurred ambient fill behind the portrait video. */
 .ambient {
   position: absolute;
   top: 50%;
@@ -51,8 +45,7 @@
   pointer-events: none;
 }
 
-/* Main video — full-bleed and sharp. Fills the entire hero; the dark
-   gradient on the left keeps the content readable without touching clarity. */
+/* Main video */
 .video {
   position: absolute;
   inset: 0;
@@ -68,7 +61,7 @@
   backface-visibility: hidden;
 }
 
-/* ── Overlays (z above particles which are z:2) ── */
+/* -- Overlays -- */
 .gradient,
 .vignette,
 .grain {
@@ -78,8 +71,7 @@
   pointer-events: none;
 }
 
-/* Dark cinematic gradient: heavy on the LEFT for text readability, warm
-   practical glow low-left, cool monitor glow upper-right. */
+/* Dark cinematic gradient, heavy on the LEFT for text readability. */
 .gradient {
   background:
     linear-gradient(
@@ -117,16 +109,13 @@
   );
 }
 
-/* Faint film grain. Uses a normal blend (not mix-blend-mode) so it doesn't
-   force the compositor to re-read the moving video underneath every frame. */
+/* Faint film grain. */
 .grain {
   opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Landing content
-   ────────────────────────────────────────────────────────────── */
+/* Landing content */
 .content {
   position: absolute;
   z-index: 4;
@@ -199,7 +188,7 @@
   will-change: transform;
 }
 
-/* Role — warm uppercase, letter-spaced, like the reference */
+/* Role -- warm uppercase, letter-spaced */
 .role {
   margin: clamp(1rem, 2.6vh, 1.6rem) 0 0;
   font-size: clamp(0.85rem, 1.4vw, 1.1rem);
@@ -310,9 +299,7 @@
   transform: translate(2px, -2px);
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Glass controls (bottom-right)
-   ────────────────────────────────────────────────────────────── */
+/* Glass controls (bottom-right) */
 .controls {
   position: absolute;
   z-index: 5;
@@ -408,9 +395,7 @@
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Scroll indicator (bottom-center)
-   ────────────────────────────────────────────────────────────── */
+/* Scroll indicator (bottom-center) */
 .scroll {
   position: absolute;
   z-index: 5;
@@ -484,12 +469,8 @@
   border-radius: 8px;
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Responsive
-   ────────────────────────────────────────────────────────────── */
+/* Responsive */
 @media (max-width: 820px) {
-  /* On narrow screens the portrait video fills the background sharply and the
-     content drops to the lower-left over a bottom gradient. */
   .video {
     object-fit: cover;
     object-position: center 24%;
@@ -538,4 +519,15 @@
     bottom: 1.4rem;
   }
 
-  .sc
+  .scrollLine {
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soundPulse,
+  .scrollPulse,
+  .badgeDot {
+    animation: none;
+  }
+}

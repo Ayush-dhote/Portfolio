@@ -138,3 +138,4 @@ A complete single-page portfolio: **Nav → Hero → About → Capabilities marq
 - All Three.js geometry, materials, textures, and the renderer are disposed on unmount.
 - Animation runs on a single `requestAnimationFrame` loop; `prefers-reduced-motion` is respected throughout.
 ```
+# Portfolio

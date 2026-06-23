@@ -44,4 +44,42 @@ export default function Work() {
                 </div>
 
                 {p.certLinks?.length ? (
-                  <div c
+                  <div className={styles.certBtns}>
+                    {p.certLinks.map((c) => (
+                      <a
+                        key={c.href}
+                        className={styles.certBtn}
+                        href={c.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {c.label}
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="14"
+                          height="14"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M7 17L17 7M9 7h8v8"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+
+              <span className={styles.glow} aria-hidden="true" />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
